@@ -1,0 +1,91 @@
+# ============================================================
+# requirements.txt
+# SRGAN Based Super Resolution Framework for Agricultural Monitoring
+# Study Area: Al Qassim, Saudi Arabia
+#
+# Installation:
+#   pip install -r requirements.txt
+#
+# Recommended GPU Setup:
+#   TensorFlow 2.10.1 with CUDA 11.6 and cuDNN 8.4
+#
+# Tested Environment:
+#   Ubuntu 20.04 LTS
+#   Python 3.10
+#   CUDA 11.6
+#   cuDNN 8.4
+# ============================================================
+
+
+# ============================================================
+# Core Scientific Computing
+# ============================================================
+
+numpy==1.23.5
+scipy==1.9.3
+pandas==1.5.3
+
+
+# ============================================================
+# Machine Learning and Image Quality Evaluation
+# ============================================================
+
+scikit-learn==1.1.3
+scikit-image==0.19.3
+tensorflow==2.10.1
+
+
+# ============================================================
+# Geospatial Processing
+# Note: GDAL should be installed at the system level before
+# installing Python geospatial packages. See README for details.
+# ============================================================
+
+GDAL==3.4.3
+rasterio==1.3.4
+shapely==1.8.5
+pyproj==3.4.1
+Fiona==1.8.22
+
+
+# ============================================================
+# NetCDF and HDF Data Handling
+# Used for CRU TS, GRACE, and related gridded datasets
+# ============================================================
+
+netCDF4==1.6.1
+h5py==3.7.0
+cftime==1.6.2
+
+
+# ============================================================
+# Image and TIFF Processing
+# ============================================================
+
+tifffile==2022.10.10
+Pillow==9.3.0
+
+
+# ============================================================
+# Time Series and Statistical Analysis
+# ============================================================
+
+statsmodels==0.13.5
+
+
+# ============================================================
+# Visualization and Mapping
+# ============================================================
+
+matplotlib==3.6.2
+seaborn==0.12.2
+cartopy==0.21.1
+
+
+# ============================================================
+# Utility Packages
+# ============================================================
+
+tqdm==4.64.1
+pyyaml==6.0
+joblib==1.2.0

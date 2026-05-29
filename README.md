@@ -1,5 +1,4 @@
-# GAN-based Super-Resolution Framework for Sustainable Agricultural and Water Resource Monitoring
-
+# Development of a Novel Machine Learning Framework for Sustainable Agricultural Development 
 > **Multisensor Remote Sensing of Al-Qassim, Saudi Arabia**
 > Accepted / Under Review at *PeerJ Computer Science* (AI Applications)
 

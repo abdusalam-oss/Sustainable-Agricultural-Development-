@@ -79,7 +79,7 @@ All datasets are publicly available from their respective repositories.
 
 | Dataset | Variable | Period | Resolution | Source | DOI / URL |
 |---------|----------|--------|------------|--------|-----------|
-| Landsat Collection 2 L2 | Surface Reflectance (6 bands) | 1982–2020 | 30 m | USGS | https://earthexplorer.usgs.gov/](https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products |
+| Landsat Collection 2 L2 | Surface Reflectance (6 bands) | 1982–2020 | 30 m | USGS | (https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products |
 | GRACE JPL RL06.1 Mascon | Terrestrial Water Storage | 2003–2020 | ~300 km | JPL / eoPortal | https://www.eoportal.org/satellite-missions/grace |
 | PlanetScope | Multispectral (4 bands) | Oct 2020, Feb 2020 | 3 m | ESA EO Gateway | https://earth.esa.int/eogateway/missions/planetscope |
 | CRU-TS v4.05 | Temperature, Precipitation | 1982–2020 | 0.5° | CRU / Harris et al. | https://doi.org/10.1038/s41597-020-0453-3 |

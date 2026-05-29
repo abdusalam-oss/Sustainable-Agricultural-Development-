@@ -80,100 +80,12 @@ All datasets are publicly available from their respective repositories.
 
 | Dataset | Variable | Period | Resolution | Source | DOI / URL |
 |---------|----------|--------|------------|--------|-----------|
-| Landsat Collection 2 L2 | Surface Reflectance (6 bands) | 1982–2020 | 30 m | USGS | https://earthexplorer.usgs.gov/ |
+| Landsat Collection 2 L2 | Surface Reflectance (6 bands) | 1982–2020 | 30 m | USGS | https://earthexplorer.usgs.gov/](https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products |
 | GRACE JPL RL06.1 Mascon | Terrestrial Water Storage | 2003–2020 | ~300 km | JPL / eoPortal | https://www.eoportal.org/satellite-missions/grace |
 | PlanetScope | Multispectral (4 bands) | Oct 2020, Feb 2020 | 3 m | ESA EO Gateway | https://earth.esa.int/eogateway/missions/planetscope |
 | CRU-TS v4.05 | Temperature, Precipitation | 1982–2020 | 0.5° | CRU / Harris et al. | https://doi.org/10.1038/s41597-020-0453-3 |
 | PME Met Station | Monthly Rainfall | 1982–2020 | Point (Buraidah) | KAPSARC | https://datasource.kapsarc.org/explore/dataset/average-atmospheric-pressure-in-hpmb-observed-by-pme-met-stations-2009xls0/information/ |
 
-### Downloading the data
-
-**Landsat**
-1. Go to https://earthexplorer.usgs.gov/
-2. Set the Area of Interest to Al-Qassim, Saudi Arabia (bbox: 43.0°E–45.5°E, 25.5°N–27.5°N).
-3. Select: *Landsat* → *Landsat Collection 2 Level-2* → filter cloud cover < 10 %.
-4. Download scene directories and place under `data/raw/landsat/`.
-
-**GRACE**
-1. Go to https://podaac.jpl.nasa.gov/dataset/TELLUS_GRAC-GRFO_MASCON_CRI_GRID_RL06.1_V3
-2. Download the monthly NetCDF files.
-3. Place `.nc` files under `data/raw/grace/`.
-
-**CRU-TS**
-1. Go to https://crudata.uea.ac.uk/cru/data/hrg/
-2. Download `cru_ts4.05.1901.2020.tmp.dat.nc.gz` and `cru_ts4.05.1901.2020.pre.dat.nc.gz`.
-3. Extract and place `.nc` files under `data/raw/cru_ts/`.
-
-**PME Met Station**
-1. Go to the KAPSARC portal (link above).
-2. Download the CSV export.
-3. Place the CSV file under `data/raw/pme_station/`.
-
-**PlanetScope**
-1. Apply for access via https://earth.esa.int/eogateway/missions/planetscope
-2. Download orthorectified 4-band GeoTIFFs for October 2020 and February 2020.
-3. Place under `data/raw/planetscope/`.
-
----
-
-## Installation
-
-### Prerequisites
-
-- Python 3.10+
-- GDAL 3.4 (must be installed at the **system level** before `pip install`)
-- CUDA 11.6 + cuDNN 8.4 (for GPU training; see [TensorFlow GPU guide](https://www.tensorflow.org/install/pip))
-
-### Step-by-step
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/<repository-to-be-confirmed>.git
-cd sr_agri
-
-# 2. Create a virtual environment
-python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
-
-# 3. Install system-level GDAL (Ubuntu/Debian)
-sudo apt-get update
-sudo apt-get install -y gdal-bin libgdal-dev python3-gdal
-
-# 4. Install Python dependencies
-pip install --upgrade pip
-pip install -r requirements.txt
-
-# 5. (GPU users) Install CUDA-enabled TensorFlow
-pip install tensorflow[and-cuda]==2.10.1
-```
-
-Verify the installation:
-```bash
-python -c "import tensorflow as tf; print(tf.__version__, tf.config.list_physical_devices('GPU'))"
-```
-
----
-
-## Usage
-
-### Run the complete pipeline
-
-```bash
-python run_pipeline.py
-```
-
-This runs all 8 stages sequentially:
-
-| Stage | Description | Typical duration |
-|-------|-------------|-----------------|
-| 0 | Environment & dependency check | < 1 min |
-| 1 | Preprocessing (all 5 datasets) | 30–60 min |
-| 2 | SR model training (Bicubic + SRCNN + SRGAN) | 16–20 h (GPU) |
-| 3 | Vegetation & water index computation | 15–30 min |
-| 4 | Spatiotemporal analysis | 30–60 min |
-| 5 | Trend & correlation analysis | 10–20 min |
-| 6 | Validation & model comparison | 10–20 min |
-| 7 | Figure generation | 5–10 min |
 
 ### Run selected stages only
 
